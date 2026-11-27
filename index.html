@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carlo Guaragna</title>
+<meta name="description" content="Carlo Guaragna, professor de yoga. Pratique no Clean Yoga Club, faça a Formação em Yoga e Jornada do Autoconhecimento ou acelere sua carreira com o APY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+<style>
+/*
+  Conceito: o site respira. O nome do Carlo expande e recolhe no ritmo
+  4s inspira / 6s expira. Todo o resto é quieto e organizado em volta disso.
+*/
+:root{
+  --abismo:#0F2B35;     /* petróleo profundo, fundo do palco */
+  --petroleo:#204F61;   /* cor da marca */
+  --agua:#8FD3C7;       /* verde-água */
+  --agua-claro:#E4F3EF;
+  --nevoa:#F1F6F4;
+  --branco:#FFFFFF;
+  --tinta:#12303A;
+  --tinta-suave:#4A6570;
+  --linha:#D3E2E0;
+  --neon:#5CF0CF;       /* só para a oferta Black November */
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --leitura:"Newsreader", Georgia, serif;
+  --b:0;                /* respiração: 0 = vazio, 1 = cheio */
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--tinta);font-family:var(--display);font-variation-settings:"opsz" 14;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(20px, env(safe-area-inset-left, 0px))}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"opsz" 96,"wdth" 85}
+:focus-visible{outline:3px solid var(--agua);outline-offset:3px;border-radius:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-agua{background:var(--agua);color:var(--tinta)}
+.btn-agua:hover{background:var(--branco)}
+.btn-neon{background:var(--neon);color:#062620}
+.btn-neon:hover{background:var(--branco)}
+.btn-petroleo{background:var(--petroleo);color:var(--branco)}
+.btn-petroleo:hover{background:var(--tinta)}
+.btn-fantasma{background:transparent;color:var(--branco);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn-fantasma:hover{box-shadow:inset 0 0 0 1.5px var(--agua);color:var(--agua)}
+
+/* Faixa da oferta */
+.anuncio{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:var(--neon);color:#062620;text-decoration:none;font-size:14.5px;font-weight:600;text-align:center}
+.anuncio span{font-weight:500}
+.anuncio u{text-underline-offset:3px}
+
+/* Topo */
+.topo{position:absolute;inset:auto 0;z-index:5}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.marca{font-weight:600;font-size:17px;text-decoration:none;color:var(--branco);letter-spacing:-.01em}
+.menu{display:flex;gap:26px;font-size:15px}
+.menu a{text-decoration:none;color:#BFD7DA}
+.menu a:hover{color:var(--branco)}
+
+/* ===== Palco que respira ===== */
+.palco{position:relative;overflow:hidden;background:var(--abismo);color:var(--branco);isolation:isolate;min-height:min(100svh,940px);display:flex;flex-direction:column}
+.palco::before{content:"";position:absolute;z-index:-1;left:62%;top:52%;width:120vmax;height:120vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(143,211,199,.30),rgba(143,211,199,.08) 45%,rgba(143,211,199,0) 70%);
+  transform:translate(-50%,-50%) scale(calc(.55 + var(--b) * .25));opacity:calc(.55 + var(--b) * .45)}
+.palco > .wrap{width:100%}
+.palco-grade{flex:1;display:flex;align-items:center;padding-block:110px 48px}
+.palco-texto{position:relative;z-index:1;display:flex;flex-direction:column;gap:26px;min-width:0;max-width:760px}
+.guia{position:relative;z-index:1}
+.nome{font-size:clamp(64px,11.2vw,172px);line-height:.86;font-weight:400;letter-spacing:-.045em;
+  font-variation-settings:"opsz" 96,"wdth" calc(75 + var(--b) * 25),"wght" calc(260 + var(--b) * 300)}
+.nome span{display:block;white-space:nowrap}
+.nome span+span{color:var(--agua)}
+.tese{margin:0;font-size:clamp(22px,2.3vw,30px);line-height:1.2;font-variation-settings:"opsz" 40;max-width:20em}
+.lead{margin:0;font-family:var(--leitura);font-size:19px;line-height:1.6;color:#BFD7DA;max-width:34em}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Foto sem moldura: ocupa a lateral direita e se dissolve no petróleo */
+.foto-palco{position:absolute;z-index:0;top:0;right:0;bottom:0;width:min(56%,860px);margin:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%),linear-gradient(to top,transparent 0,#000 22%),linear-gradient(to bottom,transparent 0,#000 16%);
+  -webkit-mask-composite:source-in,source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 38%),linear-gradient(to top,transparent 0,#000 22%),linear-gradient(to bottom,transparent 0,#000 16%);
+  mask-composite:intersect}
+.foto-palco img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 30%;transform:scale(calc(1 + var(--b) * .025))}
+
+/* Guia de respiração */
+.guia{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:18px 28px;border-top:1px solid rgba(255,255,255,.12)}
+.guia-cue{display:flex;align-items:center;gap:14px;min-width:220px}
+.guia-bola{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--agua);display:grid;place-items:center}
+.guia-bola i{width:100%;height:100%;border-radius:50%;background:var(--agua);transform:scale(calc(.18 + var(--b) * .82))}
+.guia-texto{font-size:16px;color:var(--branco)}
+.guia-texto small{display:block;font-size:13.5px;color:#9EBEC4}
+.guia-trilho{flex:1;min-width:120px;height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+.guia-trilho i{display:block;height:100%;width:100%;background:var(--agua);transform-origin:left;transform:scaleX(var(--b))}
+.guia .btn{min-height:44px;padding:0 20px;font-size:15px}
+.palco.guiando .palco-texto > :not(.nome),.palco.guiando .foto-palco{opacity:.25;transition:opacity .8s ease}
+.palco-texto > *,.foto-palco{transition:opacity .8s ease}
+.fim-guia{color:var(--agua)}
+
+/* Números */
+.numeros{background:var(--petroleo);color:var(--branco)}
+.numeros ul{list-style:none;margin-block:0;padding-block:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.numeros li{display:flex;flex-direction:column;gap:2px;min-width:0}
+.numeros strong{font-size:clamp(30px,3.6vw,46px);font-weight:300;line-height:1;font-variation-settings:"opsz" 96,"wdth" 80;font-variant-numeric:tabular-nums}
+.numeros span{font-size:14.5px;color:#C4DADD}
+
+/* ===== Caminhos ===== */
+.caminhos{padding-block:100px 40px}
+.cab{display:flex;flex-direction:column;gap:14px;max-width:660px;margin-bottom:52px}
+.cab p{margin:0;font-family:var(--leitura);font-size:19px;color:var(--tinta-suave)}
+.trilha{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.caminho{scroll-margin-top:24px;display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:40px;padding:40px;border-radius:32px;background:var(--nevoa)}
+.caminho-lado{display:flex;flex-direction:column;gap:18px}
+.passo{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:600;color:var(--petroleo)}
+.passo b{font-size:56px;line-height:.8;font-weight:300;font-variation-settings:"opsz" 96,"wdth" 75}
+.logo{line-height:0}
+.logo img{width:auto;max-width:100%;height:auto;max-height:72px}
+.logo-duo{display:flex;flex-direction:column;gap:10px}
+.logo-duo img{width:100%;height:124px;max-height:none;object-fit:contain;padding:16px 20px;border-radius:18px;background:var(--branco)}
+.caminho-corpo{display:flex;flex-direction:column;gap:18px;min-width:0}
+.caminho-corpo > p{margin:0;font-family:var(--leitura);font-size:21px;line-height:1.45;color:var(--tinta)}
+.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:15.5px;color:var(--tinta-suave)}
+.itens li{display:flex;gap:10px}
+.itens li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--agua)}
+.modalidades{display:flex;gap:10px;flex-wrap:wrap}
+.modalidades div{padding:10px 16px;border-radius:14px;background:var(--branco);font-size:14.5px;color:var(--tinta-suave)}
+.modalidades b{display:block;font-size:18px;font-weight:600;color:var(--petroleo)}
+.caminho-acao{display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+.prova{font-size:15px;color:var(--tinta-suave)}
+.prova strong{display:block;font-size:40px;line-height:1;font-weight:300;color:var(--petroleo);font-variation-settings:"opsz" 96,"wdth" 80}
+
+/* Caminho 1, com a oferta */
+.caminho.oferta-ativa{background:var(--abismo);color:var(--branco);position:relative}
+.oferta-ativa .passo{color:var(--agua)}
+.oferta-ativa .caminho-corpo > p{color:var(--branco)}
+.oferta-ativa .itens{color:#BFD7DA}
+.oferta{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:20px;background:rgba(92,240,207,.08);box-shadow:inset 0 0 0 1px rgba(92,240,207,.4)}
+.oferta-selo{align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--neon);color:#062620;font-size:13px;font-weight:700;margin-bottom:8px}
+.oferta s{color:#8FB0B6;text-decoration-color:var(--neon)}
+.oferta strong{font-size:38px;line-height:1.05;font-weight:500;font-variation-settings:"opsz" 96,"wdth" 85}
+.oferta small{font-size:14px;color:#BFD7DA}
+.oferta .garantia{font-size:13.5px;color:var(--neon)}
+
+/* Faixa da prática */
+.faixa{position:relative;margin-top:60px;background:var(--abismo);color:var(--branco);overflow:hidden}
+.faixa img{width:100%;height:clamp(340px,56vw,640px);object-fit:cover;object-position:50% 45%;background:var(--petroleo)}
+.faixa figcaption{position:absolute;inset:auto 0 0;background:linear-gradient(180deg,rgba(15,43,53,0) 0%,rgba(15,43,53,.75) 35%,rgba(15,43,53,.96) 70%)}
+.faixa blockquote{text-shadow:0 2px 24px rgba(15,43,53,.5)}
+.faixa blockquote{margin:0;padding-block:110px 48px;font-family:var(--leitura);font-weight:300;font-size:clamp(28px,4vw,52px);line-height:1.12;max-width:17em}
+
+/* Jornada */
+.jornada{padding-block:100px 60px}
+.jornada-topo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:end;margin-bottom:56px}
+.jornada-topo .cab{margin-bottom:0}
+.agenda{padding:22px;border-radius:24px;background:var(--petroleo);color:var(--branco)}
+.agenda h3{font-size:17px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.agenda h3 i{width:8px;height:8px;border-radius:50%;background:#FF6B6B;animation:vivo 1.6s ease-out infinite}
+@keyframes vivo{0%{box-shadow:0 0 0 0 rgba(255,107,107,.6)}100%{box-shadow:0 0 0 9px rgba(255,107,107,0)}}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.agenda li{display:flex;gap:14px;padding:8px 12px;border-radius:12px;font-size:15px}
+.agenda li b{width:34px;color:var(--agua);font-weight:600}
+.agenda li.carlo{background:var(--agua);color:var(--tinta);font-weight:600}
+.agenda li.carlo b{color:var(--tinta)}
+.agenda p{margin:12px 0 0;font-size:13.5px;color:#BFD7DA}
+.etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.etapas li{display:flex;flex-direction:column;gap:10px;padding:26px 22px 0 0;border-top:2px solid var(--linha);min-width:0;position:relative}
+.etapas li::before{content:"";position:absolute;top:-2px;left:0;height:2px;width:var(--p);background:var(--petroleo)}
+.etapas li:nth-child(1){--p:20%}.etapas li:nth-child(2){--p:40%}.etapas li:nth-child(3){--p:60%}.etapas li:nth-child(4){--p:80%}.etapas li:nth-child(5){--p:100%}
+.etapas span{font-size:14px;font-weight:600;color:var(--petroleo)}
+.etapas h3{font-size:23px;line-height:1.1;font-variation-settings:"opsz" 40}
+.etapas p{margin:0;font-family:var(--leitura);font-size:16.5px;color:var(--tinta-suave)}
+
+/* Sobre */
+.sobre{padding-block:80px 100px}
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.sobre-foto{margin:0;position:sticky;top:32px}
+.sobre-foto img{width:100%;aspect-ratio:1000/1181;object-fit:cover;background:var(--nevoa);border-radius:28px 28px 999px 999px}
+.sobre-texto{display:flex;flex-direction:column;gap:22px;min-width:0}
+.sobre-texto > p{margin:0;font-family:var(--leitura);font-size:20px;line-height:1.62;color:var(--tinta-suave);max-width:36em}
+.pilares{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.pilar{padding:24px;border-radius:22px;background:var(--agua-claro)}
+.pilar h3{font-size:22px;color:var(--petroleo);margin-bottom:6px}
+.pilar p{margin:0;font-size:15.5px}
+
+/* Dúvidas */
+.duvidas{padding-block:90px 110px;background:var(--nevoa)}
+.duvidas .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.duvidas .cab{margin-bottom:0;position:sticky;top:32px}
+.abas{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px}
+.abas button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);cursor:pointer}
+.abas button:hover{color:var(--petroleo)}
+.abas button[aria-selected="true"]{background:var(--petroleo);color:var(--branco)}
+.faq-grupo[hidden]{display:none}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding-block:22px;font-size:20px;font-weight:500;font-variation-settings:"opsz" 30;border-radius:6px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--petroleo),var(--petroleo)) center/100% 2px no-repeat,linear-gradient(var(--petroleo),var(--petroleo)) center/2px 100% no-repeat;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--petroleo)}
+.faq details p{margin:0;padding:0 40px 24px 0;font-family:var(--leitura);font-size:18px;color:var(--tinta-suave);max-width:58ch}
+
+/* Rodapé */
+.fim{background:var(--abismo);color:var(--branco)}
+.fim .wrap{padding-block:100px 36px;display:flex;flex-direction:column;gap:24px}
+.fim h2{font-size:clamp(44px,7vw,96px);max-width:11em;font-weight:300;font-variation-settings:"opsz" 96,"wdth" 80}
+.fim p{margin:0;font-family:var(--leitura);font-size:19px;color:#BFD7DA}
+.creditos{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#9EBEC4}
+.creditos a{color:var(--agua);text-decoration:none}
+
+/* Modal do WhatsApp */
+.aviso{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(10,28,34,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.aviso[hidden]{display:none}
+.aviso-caixa{width:100%;max-width:420px;background:var(--branco);border-radius:26px;padding:24px 22px 18px;display:flex;flex-direction:column;gap:16px;animation:sobe .3s cubic-bezier(.2,.7,.2,1)}
+.aviso h3{font-size:22px}
+.aviso-caixa > p{margin:-8px 0 0;font-size:15px;color:var(--tinta-suave)}
+.balao{margin:0;padding:12px 14px;background:#DCF8C6;color:#173B26;font-size:15px;line-height:1.45;border-radius:16px 16px 4px 16px}
+.btn-zap{background:#25D366;color:#fff;width:100%}
+.btn-zap:hover{background:#1EBE5A}
+.btn-texto{background:none;border:0;font:inherit;font-weight:600;color:var(--tinta-suave);min-height:44px;cursor:pointer;border-radius:999px}
+@keyframes sobe{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:700px){.aviso{align-items:center}}
+
+/* Responsivo */
+@media (max-width:1000px){
+  .caminho{grid-template-columns:1fr;gap:26px;padding:30px 26px}
+  .caminho-lado{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}
+  .logo-duo{flex-direction:row}
+  .logo-duo img{flex:1;min-width:0;max-width:200px;height:104px;padding:12px 16px}
+  .jornada-topo,.sobre .wrap,.duvidas .wrap{grid-template-columns:1fr;gap:36px}
+  .sobre-foto,.duvidas .cab{position:static}
+  .sobre-foto{max-width:420px}
+  .etapas{grid-template-columns:1fr;gap:0}
+  .etapas li{padding:0 0 26px 26px;border-top:0;border-left:2px solid var(--linha)}
+  .etapas li::before{top:0;left:-2px;width:2px;height:var(--p)}
+  .abas{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:820px){
+  .menu{display:none}
+  .palco-grade{padding-block:min(62svh,520px) 32px}
+  .nome{font-size:clamp(60px,17vw,120px)}
+  .foto-palco{left:0;width:100%;bottom:auto;height:min(78svh,660px);
+    -webkit-mask-image:linear-gradient(to top,transparent 0,#000 45%),linear-gradient(to bottom,transparent 0,#000 14%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to top,transparent 0,#000 45%),linear-gradient(to bottom,transparent 0,#000 14%);mask-composite:intersect}
+  .foto-palco img{object-position:60% 18%}
+  .numeros ul{grid-template-columns:1fr 1fr;row-gap:24px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .botoes .btn{width:100%}
+  .itens,.pilares{grid-template-columns:1fr}
+  .caminho-lado{flex-direction:column;align-items:flex-start}
+  .logo-duo{width:100%}
+  .logo-duo img{max-width:none}
+  .caminho-corpo > p{font-size:19px}
+  .lead,.sobre-texto > p{font-size:18px}
+  .guia .btn{width:100%}
+  .faq summary{font-size:18px}
+  .faq details p{padding-right:0;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .agenda h3 i,.aviso-caixa{animation:none}
+  .btn,.faq summary::after{transition:none}
+}
+</style>
+</head>
+<body>
+
+<a class="anuncio" href="#programa-cyc">Black November: 50% off no Clean Yoga Club <span>12x R$24,50 no plano anual</span> <u>Ver oferta</u></a>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Carlo Guaragna</a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#caminhos">Programas</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="https://instagram.com/carloguaragna" target="_blank" rel="noopener">@carloguaragna</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="palco" id="palco" aria-label="Apresentação">
+    <div class="wrap palco-grade">
+      <div class="palco-texto">
+        <h1 class="nome" aria-label="Carlo Guaragna"><span aria-hidden="true">Carlo</span><span aria-hidden="true">Guaragna</span></h1>
+        <p class="tese">Yoga para o corpo sair do automático.</p>
+        <p class="lead">Há mais de 15 anos eu estudo, vivencio e ensino Yoga. Meu método une técnica corporal precisa e atenção guiada para reorganizar o sistema nervoso, do iniciante ao professor.</p>
+        <div class="botoes">
+          <a class="btn btn-agua" href="#caminhos">Escolher meu caminho</a>
+          <a class="btn btn-fantasma" href="#sobre">Me conheça melhor</a>
+        </div>
+      </div>
+      <figure class="foto-palco">
+        <img src="img/carlo-retrato.jpg" alt="Carlo Guaragna sorrindo, sentado de pernas cruzadas" width="1100" height="1647">
+      </figure>
+    </div>
+    <div class="wrap guia" aria-live="polite">
+      <div class="guia-cue">
+        <span class="guia-bola" aria-hidden="true"><i></i></span>
+        <span class="guia-texto" id="guia-texto">Inspire<small>Acompanhe o nome do Carlo</small></span>
+      </div>
+      <div class="guia-trilho" aria-hidden="true"><i></i></div>
+      <button type="button" class="btn btn-fantasma" id="guia-btn">Respirar 1 minuto comigo</button>
+    </div>
+  </section>
+
+  <section class="numeros" aria-label="Em números">
+    <ul class="wrap">
+      <li><strong>10 mil+</strong><span>alunos no Clean Yoga Club</span></li>
+      <li><strong>1.000+</strong><span>aulas gravadas</span></li>
+      <li><strong>2.000+</strong><span>professores formados</span></li>
+      <li><strong>15+ anos</strong><span>ensinando Yoga</span></li>
+    </ul>
+  </section>
+
+  <section class="caminhos" id="caminhos">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Onde você está hoje no Yoga?</h2>
+        <p>Da primeira prática à carreira de professor, cada caminho foi pensado para um momento diferente.</p>
+      </div>
+      <ol class="trilha">
+        <li class="caminho oferta-ativa" id="programa-cyc">
+          <div class="caminho-lado">
+            <span class="passo"><b>1</b>Para praticar</span>
+            <h3 class="logo"><img src="img/logo-clean-yoga-club-branca.png" alt="Clean Yoga Club" width="600" height="237"></h3>
+          </div>
+          <div class="caminho-corpo">
+            <p>O app de Yoga com jornadas guiadas, para você praticar de onde estiver e quando puder.</p>
+            <ul class="itens">
+              <li>Mais de 1.000 aulas gravadas, de 5 a 90 minutos</li>
+              <li>Aulas ao vivo de segunda a quinta, às 7h</li>
+              <li>Jornadas com começo, sequência e destino</li>
+              <li>No celular, computador, tablet e TV</li>
+            </ul>
+          </div>
+          <div class="caminho-acao">
+            <div class="oferta">
+              <span class="oferta-selo">Black November</span>
+              <small>De <s>R$ 588,00</s> por</small>
+              <strong>12x R$24,50</strong>
+              <small>no plano anual</small>
+              <span class="garantia">Metade do preço e 7 dias de garantia</span>
+            </div>
+            <a class="btn btn-neon" href="https://cleanyoga.club/?utm_source=meta_&amp;utm_medium=instagram_&amp;utm_campaign=perp-cyc_&amp;utm_term=link-na-bio_&amp;utm_content=link-na-bio_" target="_blank" rel="noopener">Começar a praticar</a>
+          </div>
+        </li>
+
+        <li class="caminho" id="programa-formacao">
+          <div class="caminho-lado">
+            <span class="passo"><b>2</b>Para ensinar</span>
+            <h3 class="logo logo-duo">
+              <img src="img/logo-formacao.png" alt="Formação Yoga Carlo Guaragna" width="700" height="390">
+              <img src="img/logo-jornada.png" alt="Jornada do Autoconhecimento" width="700" height="455">
+            </h3>
+          </div>
+          <div class="caminho-corpo">
+            <p>O mesmo curso em duas modalidades: para se aprofundar no Yoga e se conhecer de verdade, ou para também se tornar professor com o método do Carlo.</p>
+            <div class="modalidades">
+              <div><b>Jornada</b>8 meses, 310h</div>
+              <div><b>Formação</b>10 meses, 350h</div>
+            </div>
+            <ul class="itens">
+              <li>Prática, filosofia e teoria, 100% online</li>
+              <li>Orientação ao vivo com o Carlo toda quinta</li>
+              <li>Certificado internacional para lecionar (Formação)</li>
+              <li>Acesso vitalício às aulas</li>
+            </ul>
+          </div>
+          <div class="caminho-acao">
+            <p class="prova"><strong>2.000+</strong>professores formados no Brasil e no exterior</p>
+            <a class="btn btn-petroleo" data-zap href="https://wa.me/5551989459577?text=Ol%C3%A1%21%20Vim%20pelo%20link%20da%20bio%20do%20Instagram%20do%20Carlo%20e%20quero%20mais%20informa%C3%A7%C3%B5es%20do%20curso%20de%20Forma%C3%A7%C3%A3o%20em%20Yoga%20e%20Jornada%20do%20Autoconhecimento%21" target="_blank" rel="noopener">Quero me formar</a>
+          </div>
+        </li>
+
+        <li class="caminho" id="programa-apy">
+          <div class="caminho-lado">
+            <span class="passo"><b>3</b>Para crescer</span>
+            <h3 class="logo"><img src="img/logo-apy.png" alt="APY, Aceleração para Professores de Yoga" width="900" height="243"></h3>
+          </div>
+          <div class="caminho-corpo">
+            <p>Acompanhamento individual para professores que querem estruturar uma carreira sólida, previsível e bem remunerada.</p>
+            <ul class="itens">
+              <li>Planos de ação personalizados a cada ciclo</li>
+              <li>Acompanhamento diário no WhatsApp</li>
+              <li>Encontros ao vivo e comunidade de professores</li>
+              <li>Níveis Starter, Creator e Expert</li>
+            </ul>
+          </div>
+          <div class="caminho-acao">
+            <p class="prova"><strong>60+</strong>professores acompanhados no primeiro ano</p>
+            <a class="btn btn-petroleo" href="https://carloguaragna.cc/apy-lig-pag-01v1/" target="_blank" rel="noopener">Agendar apresentação</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <figure class="faixa" style="margin-inline:0">
+    <img src="img/carlo-pratica.jpg" alt="Carlo em postura de alongamento lateral, sentado com as pernas abertas, olhos fechados" width="1800" height="1297" loading="lazy">
+    <figcaption><div class="wrap"><blockquote>A mudança acontece quando o corpo para de repetir. Não através de força, através de prática.</blockquote></div></figcaption>
+  </figure>
+
+  <section class="jornada" id="jornada">
+    <div class="wrap">
+      <div class="jornada-topo">
+        <div class="cab">
+          <h2>O que muda quando a prática vira rotina</h2>
+          <p>A mudança real acontece quando o corpo para de repetir os mesmos padrões. Este é o caminho de quem pratica com constância.</p>
+        </div>
+        <aside class="agenda" aria-label="Agenda das aulas ao vivo">
+          <h3><i aria-hidden="true"></i>Ao vivo toda semana, às 7h</h3>
+          <ul>
+            <li><b>Seg</b>Luana Mondadori</li>
+            <li><b>Ter</b>Simone De Aro</li>
+            <li><b>Qua</b>Marina Wingler</li>
+            <li class="carlo"><b>Qui</b>Carlo Guaragna</li>
+          </ul>
+          <p>Dentro do Clean Yoga Club</p>
+        </aside>
+      </div>
+      <ol class="etapas">
+        <li><span>Etapa 1</span><h3>Primeiras práticas</h3><p>Alívio da ansiedade, do estresse e das dores.</p></li>
+        <li><span>Etapa 2</span><h3>Desenvolvimento</h3><p>Mais atenção, disposição, organização mental e tranquilidade.</p></li>
+        <li><span>Etapa 3</span><h3>Mudança de padrão</h3><p>Os gatilhos que antes pesavam deixam de ter poder sobre você.</p></li>
+        <li><span>Etapa 4</span><h3>Reconstrução</h3><p>Você passa a agir e lidar com a vida do jeito que sempre quis.</p></li>
+        <li><span>Etapa 5</span><h3>Novo modo de viver</h3><p>Liberdade interior, presença e leveza, mesmo no meio do caos.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <div class="wrap">
+      <figure class="sobre-foto">
+        <img src="img/carlo-postura.jpg" alt="Carlo de costas em avanço com torção, olhando por cima do ombro" width="1000" height="1181" loading="lazy">
+      </figure>
+      <div class="sobre-texto">
+        <h2>Prazer, eu sou o Carlo.</h2>
+        <p>Minha missão é levar um conhecimento cada vez mais profundo e verdadeiro para quem deseja viver com mais propósito e realização.</p>
+        <p>Para tornar o Yoga acessível a todos, levei a prática para o digital. No Clean Yoga Club, milhares de alunos praticam com aulas novas toda semana e um time de professoras. Também formo e acompanho professores que querem viver do Yoga.</p>
+        <p>Minha prática não é alongamento com música ambiente. Ela se apoia em dois pilares que funcionam juntos:</p>
+        <div class="pilares">
+          <div class="pilar"><h3>Técnica corporal</h3><p>Como entrar, sustentar e sair de cada postura, e a conexão entre respiração e movimento.</p></div>
+          <div class="pilar"><h3>Atenção guiada</h3><p>Durante toda a prática, você é conduzido a estar presente pela via sensorial.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Perguntas frequentes</h2>
+        <div class="abas" role="tablist" aria-label="Escolha o programa">
+          <button type="button" role="tab" id="aba-cyc" aria-controls="grupo-cyc" aria-selected="true">Clean Yoga Club</button>
+          <button type="button" role="tab" id="aba-form" aria-controls="grupo-form" aria-selected="false" tabindex="-1">Formação e Jornada</button>
+          <button type="button" role="tab" id="aba-apy" aria-controls="grupo-apy" aria-selected="false" tabindex="-1">APY</button>
+        </div>
+      </div>
+      <div class="faq">
+        <div class="faq-grupo" id="grupo-cyc" role="tabpanel" aria-labelledby="aba-cyc">
+          <details open><summary>Preciso ter experiência com Yoga?</summary><p>Não. O método começa do zero. A Jornada do Método é a porta de entrada para quem nunca praticou.</p></details>
+          <details><summary>Quanto tempo preciso por dia?</summary><p>As práticas vão de 5 a 90 minutos. Você escolhe o que cabe na sua rotina real.</p></details>
+          <details><summary>Tem aula ao vivo mesmo?</summary><p>Sim. De segunda a quinta, às 7h: Luana Mondadori na segunda, Simone De Aro na terça, Marina Wingler na quarta e o Carlo na quinta. Além disso, são mais de 1.000 aulas gravadas para praticar quando quiser.</p></details>
+          <details><summary>Funciona em qual aparelho?</summary><p>Celular, tablet, computador e TV, no iOS e no Android.</p></details>
+          <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia para cancelar sem nenhuma cobrança.</p></details>
+        </div>
+        <div class="faq-grupo" id="grupo-form" role="tabpanel" aria-labelledby="aba-form" hidden>
+          <details open><summary>Tenho pouco tempo. Consigo fazer o curso?</summary><p>Consegue. A dedicação cabe na rotina: o mínimo indicado são 30 minutos de prática duas vezes por semana e cerca de 2 horas de aula por semana. As aulas teóricas e de filosofia podem ser ouvidas no carro, na academia ou onde for melhor para você.</p></details>
+          <details><summary>Nunca pratiquei Yoga. Posso fazer?</summary><p>Pode. O curso não tem pré-requisitos e acompanha do nível iniciante ao avançado.</p></details>
+          <details><summary>Já pratico no Clean Yoga Club. Por que fazer a Jornada?</summary><p>Porque ela leva você além da prática. Além de um programa de práticas mais avançadas, você mergulha na teoria, na filosofia e na metafísica do Yoga, o pano de fundo das técnicas. É como ter um mapa nas mãos: você antecipa obstáculos, encurta o caminho e termina com domínio da prática e da teoria para praticar de forma independente.</p></details>
+          <details><summary>Nunca fiz um curso online. Vou me adaptar?</summary><p>Vai. O formato foi pensado para manter você perto do professor: toda semana o Carlo responde dúvidas ao vivo, e a equipe acompanha você pelo WhatsApp. Por ser online, você estuda de onde estiver, sem depender de uma escola perto de casa.</p></details>
+          <details><summary>Como sei se estou fazendo as posturas do jeito certo?</summary><p>O Carlo orienta em detalhes como entrar, permanecer e sair de cada postura. E, se surgir alguma dúvida, você leva para a orientação ao vivo e fala direto com ele.</p></details>
+          <details><summary>Estou grávida. Posso fazer o curso?</summary><p>Pode. Muitas alunas fizeram o curso durante a gestação. Algumas práticas precisam de adaptação, e a equipe orienta você sobre isso. Toda a parte de teoria e filosofia segue igual.</p></details>
+          <details><summary>Preciso do Yoga Alliance para dar aulas?</summary><p>Não. O Yoga não tem órgão regulador, e o Yoga Alliance não é pré-requisito para lecionar em nenhum lugar do mundo. Na tradição, a certificação é passada do professor para o aluno: ao concluir a Formação, você recebe o certificado internacional com chancela do Carlo.</p></details>
+          <details><summary>Por que aprender com o Carlo?</summary><p>O Carlo estuda, vivencia e ensina Yoga há mais de 15 anos e há 9 se dedica a formar professores. A escola já está na 15ª turma e formou mais de 2.000 professores no Brasil e no exterior.</p></details>
+          <details><summary>Qual é a linha de Yoga do curso?</summary><p>O método é próprio e tem como base a linhagem do Hatha Yoga. O curso também passa por Karma Yoga, Laya Yoga, Mantra Yoga e Jnana Yoga.</p></details>
+          <details><summary>Yoga tem a ver com religião?</summary><p>Não. A prática é limpa, objetiva e sem misticismo. Ela trabalha respiração, presença, consciência corporal e estabilidade emocional, e é compatível com qualquer fé.</p></details>
+          <details><summary>O que vem junto com o curso?</summary><p>O Oráculo do Yoga, uma inteligência artificial treinada com toda a base do curso, e cursos bônus como Psicossomática do Yoga, Yoga Vasistha, Doshas e Relacionamentos e Anatomia com a Dra. Idaline Rosa.</p></details>
+        </div>
+        <div class="faq-grupo" id="grupo-apy" role="tabpanel" aria-labelledby="aba-apy" hidden>
+          <details open><summary>Para quem é o APY?</summary><p>Para professores de Yoga que já fizeram formação, mas ainda não transformaram o Yoga em uma renda consistente, ou que querem crescer com mais previsibilidade no presencial e no digital.</p></details>
+          <details><summary>É mais um curso gravado?</summary><p>Não. É um acompanhamento individual e contínuo: planos de ação personalizados a cada ciclo, grupo no WhatsApp de segunda a sexta com o Carlo e o time, calls individuais, encontros ao vivo toda semana, comunidade de professores e um encontro presencial.</p></details>
+          <details><summary>Funciona para quem está começando?</summary><p>Sim. O APY trabalha em três níveis: Starter (ainda não dá aulas ou fatura até R$ 3 mil por mês), Creator (entre R$ 3 e R$ 6 mil) e Expert (acima de R$ 6 mil). O plano parte de onde você está hoje.</p></details>
+          <details><summary>Como faço para entrar?</summary><p>Toque em "Agendar apresentação" e marque uma conversa com a equipe para conhecer o APY.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fim">
+  <div class="wrap">
+    <h2>Escolha seu caminho e pratique comigo.</h2>
+    <p>Acompanhe também as práticas e conteúdos no Instagram.</p>
+    <div class="botoes">
+      <a class="btn btn-agua" href="#caminhos">Ver os caminhos</a>
+      <a class="btn btn-fantasma" href="https://instagram.com/carloguaragna" target="_blank" rel="noopener">@carloguaragna</a>
+    </div>
+    <div class="creditos">
+      <span>© 2026 Carlo Guaragna, Clean Yoga Club</span>
+      <a href="https://instagram.com/vicacria" target="_blank" rel="noopener">Portfólio Inteligente por Vica</a>
+    </div>
+  </div>
+</footer>
+
+<div class="aviso" id="aviso" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo" hidden>
+  <div class="aviso-caixa">
+    <h3 id="aviso-titulo">Falar com a equipe</h3>
+    <p>Você vai para o WhatsApp com esta mensagem pronta:</p>
+    <p class="balao" id="aviso-msg"></p>
+    <a class="btn btn-zap" id="aviso-ir" href="#" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+    <button type="button" class="btn-texto" id="aviso-fechar">Agora não</button>
+  </div>
+</div>
+
+<script>
+/* Respiração: 4s inspirando, 6s soltando o ar. */
+(function(){
+  var raiz=document.documentElement, palco=document.getElementById('palco');
+  var texto=document.getElementById('guia-texto'), btn=document.getElementById('guia-btn');
+  var calmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var INS=4000, EXP=6000, CICLO=INS+EXP, TOTAL=6;
+  var t0=performance.now(), guiando=false, inicioGuia=0, fase='', visivel=true;
+  var suave=function(x){return .5-.5*Math.cos(Math.PI*x);};
+
+  function dizer(principal, detalhe){
+    texto.innerHTML=''; texto.append(principal);
+    var s=document.createElement('small'); s.textContent=detalhe; texto.append(s);
+  }
+  function quadro(agora){
+    var t=(agora-t0)%CICLO, b, f;
+    if(t<INS){b=suave(t/INS); f='in';} else {b=1-suave((t-INS)/EXP); f='out';}
+    if(!calmo) raiz.style.setProperty('--b', b.toFixed(4));
+    else raiz.style.setProperty('--b', f==='in'?'1':'0');
+    if(guiando){
+      var feitas=Math.floor((agora-inicioGuia)/CICLO);
+      if(feitas>=TOTAL){ terminar(); }
+      else if(f!==fase){ dizer(f==='in'?'Inspire pelo nariz':'Solte o ar devagar', 'Respiração '+(feitas+1)+' de '+TOTAL); }
+    } else if(f!==fase){ dizer(f==='in'?'Inspire':'Solte o ar', 'Acompanhe o nome do Carlo'); }
+    fase=f;
+    if(visivel) requestAnimationFrame(quadro);
+  }
+  function terminar(){
+    guiando=false; palco.classList.remove('guiando');
+    btn.textContent='Respirar de novo';
+    texto.innerHTML='<span class="fim-guia">Pronto. É assim que uma prática começa.</span><small><a href="#caminhos">Ver onde praticar com o Carlo</a></small>';
+    fase='fim';
+  }
+  btn.addEventListener('click',function(){
+    if(guiando){ guiando=false; palco.classList.remove('guiando'); btn.textContent='Respirar 1 minuto comigo'; fase=''; return; }
+    guiando=true; t0=inicioGuia=performance.now(); fase='';
+    palco.classList.add('guiando'); btn.textContent='Parar';
+  });
+  /* Só anima enquanto o topo está na tela */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){
+      var v=e[0].isIntersecting; if(v&&!visivel){visivel=true;requestAnimationFrame(quadro);} visivel=v;
+    }).observe(palco);
+  }
+  requestAnimationFrame(quadro);
+})();
+
+/* Modal do WhatsApp */
+(function(){
+  var aviso=document.getElementById('aviso'), msg=document.getElementById('aviso-msg'), ir=document.getElementById('aviso-ir'), origem=null;
+  function fechar(){aviso.hidden=true; if(origem)origem.focus();}
+  document.querySelectorAll('[data-zap]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); origem=a;
+      var t=''; try{t=new URL(a.href).searchParams.get('text')||'';}catch(_){}
+      msg.textContent=t; ir.href=a.href; aviso.hidden=false; ir.focus();
+    });
+  });
+  document.getElementById('aviso-fechar').addEventListener('click',fechar);
+  ir.addEventListener('click',function(){setTimeout(fechar,300);});
+  aviso.addEventListener('click',function(e){if(e.target===aviso)fechar();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!aviso.hidden)fechar();});
+})();
+
+/* Abas das dúvidas */
+(function(){
+  var abas=[].slice.call(document.querySelectorAll('.abas [role="tab"]'));
+  function abrir(aba){
+    abas.forEach(function(a){
+      var sel=a===aba; a.setAttribute('aria-selected',sel); a.tabIndex=sel?0:-1;
+      document.getElementById(a.getAttribute('aria-controls')).hidden=!sel;
+    });
+  }
+  abas.forEach(function(a,i){
+    a.addEventListener('click',function(){abrir(a);});
+    a.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0; if(!n)return;
+      var p=abas[(i+n+abas.length)%abas.length]; abrir(p); p.focus(); e.preventDefault();
+    });
+  });
+})();
+</script>
+</body>
+</html>
