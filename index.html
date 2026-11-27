@@ -51,9 +51,31 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
 .btn-fantasma:hover{box-shadow:inset 0 0 0 1.5px var(--agua);color:var(--agua)}
 
 /* Faixa da oferta */
-.anuncio{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:var(--neon);color:#062620;text-decoration:none;font-size:14.5px;font-weight:600;text-align:center}
-.anuncio span{font-weight:500}
-.anuncio u{text-underline-offset:3px}
+.anuncio{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;padding:12px max(20px, env(safe-area-inset-left, 0px));background:#000;color:var(--branco);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(92,240,207,.35)}
+.anuncio[hidden]{display:none}
+.anuncio::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(92,240,207,.28),transparent);transform:translateX(-120%);animation:brilho 4.5s ease-in-out infinite}
+@keyframes brilho{0%{transform:translateX(-120%)}45%,100%{transform:translateX(420%)}}
+.anuncio-selo{align-self:center;margin-right:8px;padding:4px 10px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--neon);color:var(--neon);font-size:13px;font-weight:700;letter-spacing:.02em}
+.anuncio-oferta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center}
+.anuncio-oferta b{font-size:24px;line-height:1;font-weight:700;color:var(--neon);font-variation-settings:"opsz" 96,"wdth" 85}
+.anuncio-preco{color:#B9CFD3}
+.anuncio-tempo{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#B9CFD3}
+.contador{display:flex;gap:4px;font-variant-numeric:tabular-nums}
+.contador span{display:flex;align-items:baseline;gap:1px;padding:3px 6px;border-radius:6px;background:rgba(92,240,207,.12);color:var(--branco);font-weight:600;font-size:15px}
+.contador small{font-size:11px;color:var(--neon);font-weight:600}
+.anuncio-cta{padding:9px 18px;border-radius:999px;background:var(--neon);color:#062620;font-weight:700;font-size:14.5px;white-space:nowrap;transition:background .2s ease}
+.anuncio:hover .anuncio-cta{background:var(--branco)}
+@media (max-width:640px){
+  .anuncio{display:grid;grid-template-columns:1fr auto;gap:10px 12px;padding-block:12px;text-align:left}
+  .anuncio-selo{font-size:12px;padding:3px 8px}
+  .anuncio-preco{display:none}
+  .anuncio-oferta{grid-column:1/-1;justify-content:flex-start;align-items:center;gap:4px 8px;font-size:14.5px}
+  .anuncio-selo{margin-right:2px}
+  .anuncio-oferta b{font-size:22px}
+  .anuncio-tempo > small{display:none}
+  .anuncio-cta{padding:8px 14px;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.anuncio::after{animation:none;display:none}}
 
 /* Topo */
 .topo{position:absolute;inset:auto 0;z-index:5}
@@ -277,7 +299,11 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
 </head>
 <body>
 
-<a class="anuncio" href="#programa-cyc">Black November: 50% off no Clean Yoga Club <span>12x R$24,50 no plano anual</span> <u>Ver oferta</u></a>
+<a class="anuncio" id="anuncio" href="#programa-cyc">
+  <span class="anuncio-oferta"><span class="anuncio-selo">Black November</span><b>50% off</b> no Clean Yoga Club <span class="anuncio-preco">12x R$24,50 no plano anual</span></span>
+  <span class="anuncio-tempo"><small>Termina em</small><span class="contador" id="contador" role="timer" aria-label="Tempo restante da oferta"></span></span>
+  <span class="anuncio-cta">Garantir 50% off</span>
+</a>
 
 <header class="topo">
   <div class="wrap">
@@ -528,6 +554,22 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
 </div>
 
 <script>
+/* Contagem da Black November: some sozinha quando acaba */
+(function(){
+  var FIM=new Date('2026-11-30T23:59:59-03:00').getTime();
+  var barra=document.getElementById('anuncio'), el=document.getElementById('contador');
+  function dois(n){return (n<10?'0':'')+n;}
+  function tique(){
+    var r=FIM-Date.now();
+    if(r<=0){barra.hidden=true;return;}
+    var s=Math.floor(r/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
+    var partes=[[d,'d'],[dois(h),'h'],[dois(m),'m'],[dois(x),'s']];
+    el.innerHTML=partes.map(function(p){return '<span>'+p[0]+'<small>'+p[1]+'</small></span>';}).join('');
+    setTimeout(tique,1000-(Date.now()%1000));
+  }
+  tique();
+})();
+
 /* Respiração: 4s inspirando, 6s soltando o ar. */
 (function(){
   var raiz=document.documentElement, palco=document.getElementById('palco');
