@@ -95,7 +95,7 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
 .palco-texto{position:relative;z-index:1;display:flex;flex-direction:column;gap:26px;min-width:0;max-width:760px}
 .guia{position:relative;z-index:1}
 .nome{font-size:clamp(64px,11.2vw,172px);line-height:.86;font-weight:400;letter-spacing:-.045em;
-  font-variation-settings:"opsz" 96,"wdth" calc(75 + var(--b) * 25),"wght" calc(260 + var(--b) * 300)}
+  font-variation-settings:"opsz" 96,"wdth" 82,"wght" 380}
 .nome span{display:block;white-space:nowrap}
 .nome span+span{color:var(--agua)}
 .tese{margin:0;font-size:clamp(22px,2.3vw,30px);line-height:1.2;font-variation-settings:"opsz" 40;max-width:20em}
@@ -108,7 +108,7 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
   -webkit-mask-composite:source-in,source-in;
   mask-image:linear-gradient(to right,transparent 0,#000 38%),linear-gradient(to top,transparent 0,#000 22%),linear-gradient(to bottom,transparent 0,#000 16%);
   mask-composite:intersect}
-.foto-palco img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 30%;transform:scale(calc(1 + var(--b) * .025))}
+.foto-palco img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 100%;transform:scale(calc(1 + var(--b) * .035))}
 
 /* Guia de respiração */
 .guia{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:18px 28px;border-top:1px solid rgba(255,255,255,.12)}
@@ -120,8 +120,8 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
 .guia-trilho{flex:1;min-width:120px;height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
 .guia-trilho i{display:block;height:100%;width:100%;background:var(--agua);transform-origin:left;transform:scaleX(var(--b))}
 .guia .btn{min-height:44px;padding:0 20px;font-size:15px}
-.palco.guiando .palco-texto > :not(.nome),.palco.guiando .foto-palco{opacity:.25;transition:opacity .8s ease}
-.palco-texto > *,.foto-palco{transition:opacity .8s ease}
+.palco.guiando .palco-texto{opacity:.18}
+.palco-texto{transition:opacity .8s ease}
 .fim-guia{color:var(--agua)}
 
 /* Números */
@@ -175,27 +175,6 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
 .faixa blockquote{text-shadow:0 2px 24px rgba(15,43,53,.5)}
 .faixa blockquote{margin:0;padding-block:110px 48px;font-family:var(--leitura);font-weight:300;font-size:clamp(28px,4vw,52px);line-height:1.12;max-width:17em}
 
-/* Jornada */
-.jornada{padding-block:100px 60px}
-.jornada-topo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:end;margin-bottom:56px}
-.jornada-topo .cab{margin-bottom:0}
-.agenda{padding:22px;border-radius:24px;background:var(--petroleo);color:var(--branco)}
-.agenda h3{font-size:17px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.agenda h3 i{width:8px;height:8px;border-radius:50%;background:#FF6B6B;animation:vivo 1.6s ease-out infinite}
-@keyframes vivo{0%{box-shadow:0 0 0 0 rgba(255,107,107,.6)}100%{box-shadow:0 0 0 9px rgba(255,107,107,0)}}
-.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.agenda li{display:flex;gap:14px;padding:8px 12px;border-radius:12px;font-size:15px}
-.agenda li b{width:34px;color:var(--agua);font-weight:600}
-.agenda li.carlo{background:var(--agua);color:var(--tinta);font-weight:600}
-.agenda li.carlo b{color:var(--tinta)}
-.agenda p{margin:12px 0 0;font-size:13.5px;color:#BFD7DA}
-.etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.etapas li{display:flex;flex-direction:column;gap:10px;padding:26px 22px 0 0;border-top:2px solid var(--linha);min-width:0;position:relative}
-.etapas li::before{content:"";position:absolute;top:-2px;left:0;height:2px;width:var(--p);background:var(--petroleo)}
-.etapas li:nth-child(1){--p:20%}.etapas li:nth-child(2){--p:40%}.etapas li:nth-child(3){--p:60%}.etapas li:nth-child(4){--p:80%}.etapas li:nth-child(5){--p:100%}
-.etapas span{font-size:14px;font-weight:600;color:var(--petroleo)}
-.etapas h3{font-size:23px;line-height:1.1;font-variation-settings:"opsz" 40}
-.etapas p{margin:0;font-family:var(--leitura);font-size:16.5px;color:var(--tinta-suave)}
 
 /* Sobre */
 .sobre{padding-block:80px 100px}
@@ -255,21 +234,22 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
   .caminho-lado{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}
   .logo-duo{flex-direction:row}
   .logo-duo img{flex:1;min-width:0;max-width:200px;height:104px;padding:12px 16px}
-  .jornada-topo,.sobre .wrap,.duvidas .wrap{grid-template-columns:1fr;gap:36px}
+  .sobre .wrap,.duvidas .wrap{grid-template-columns:1fr;gap:36px}
   .sobre-foto,.duvidas .cab{position:static}
   .sobre-foto{max-width:420px}
-  .etapas{grid-template-columns:1fr;gap:0}
-  .etapas li{padding:0 0 26px 26px;border-top:0;border-left:2px solid var(--linha)}
-  .etapas li::before{top:0;left:-2px;width:2px;height:var(--p)}
 }
 @media (max-width:820px){
   .menu{display:none}
   .faixa img{height:auto;aspect-ratio:4/5;object-position:74% 50%}
   .faixa figcaption{position:relative;margin-top:-100px;background:linear-gradient(180deg,rgba(15,43,53,0) 0,var(--abismo) 100px)}
   .faixa blockquote{padding-block:70px 48px;text-shadow:none}
-  .palco-grade{padding-block:min(62svh,520px) 32px}
+  .palco-grade{padding-block:calc(min(62svh,520px) - 60px) 40px}
+  .guia{order:-1;width:auto!important;margin:70px 20px 0;padding:8px 8px 8px 12px;gap:10px;border:0;border-radius:22px;background:rgba(15,43,53,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .guia-trilho{display:none}
+  .guia-cue{flex:1;min-width:0;gap:10px}
+  .guia-texto small{font-size:12.5px}
   .nome{font-size:clamp(60px,17vw,120px)}
-  .foto-palco{left:0;width:100%;bottom:auto;height:min(78svh,660px);
+  .foto-palco{top:96px;left:0;width:100%;bottom:auto;height:min(74svh,620px);
     -webkit-mask-image:linear-gradient(to top,transparent 0,#000 45%),linear-gradient(to bottom,transparent 0,#000 14%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(to top,transparent 0,#000 45%),linear-gradient(to bottom,transparent 0,#000 14%);mask-composite:intersect}
   .foto-palco img{object-position:60% 18%}
@@ -284,7 +264,7 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
   .logo-duo img{max-width:none}
   .caminho-corpo > p{font-size:19px}
   .lead,.sobre-texto > p{font-size:18px}
-  .guia .btn{width:100%}
+  .guia .btn{width:auto;min-height:40px;padding:0 14px;font-size:14px}
   .faq summary{font-size:18px}
   .abas{width:100%}
   .abas button{flex:1 1 auto;padding:0 10px;font-size:13.5px}
@@ -292,7 +272,7 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .agenda h3 i,.aviso-caixa{animation:none}
+  .aviso-caixa{animation:none}
   .btn,.faq summary::after{transition:none}
 }
 </style>
@@ -336,10 +316,10 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
     <div class="wrap guia" aria-live="polite">
       <div class="guia-cue">
         <span class="guia-bola" aria-hidden="true"><i></i></span>
-        <span class="guia-texto" id="guia-texto">Inspire<small>Acompanhe o nome do Carlo</small></span>
+        <span class="guia-texto" id="guia-texto">Inspire<small>Respire junto com o Carlo</small></span>
       </div>
       <div class="guia-trilho" aria-hidden="true"><i></i></div>
-      <button type="button" class="btn btn-fantasma" id="guia-btn">Respirar 1 minuto comigo</button>
+      <button type="button" class="btn btn-fantasma" id="guia-btn">Respirar 1 minuto</button>
     </div>
   </section>
 
@@ -440,33 +420,6 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
     <figcaption><div class="wrap"><blockquote>A mudança acontece quando o corpo para de repetir. Não através de força, através de prática.</blockquote></div></figcaption>
   </figure>
 
-  <section class="jornada" id="jornada">
-    <div class="wrap">
-      <div class="jornada-topo">
-        <div class="cab">
-          <h2>O que muda quando a prática vira rotina</h2>
-          <p>A mudança real acontece quando o corpo para de repetir os mesmos padrões. Este é o caminho de quem pratica com constância.</p>
-        </div>
-        <aside class="agenda" aria-label="Agenda das aulas ao vivo">
-          <h3><i aria-hidden="true"></i>Ao vivo toda semana, às 7h</h3>
-          <ul>
-            <li><b>Seg</b>Luana Mondadori</li>
-            <li><b>Ter</b>Simone De Aro</li>
-            <li><b>Qua</b>Marina Wingler</li>
-            <li class="carlo"><b>Qui</b>Carlo Guaragna</li>
-          </ul>
-          <p>Dentro do Clean Yoga Club</p>
-        </aside>
-      </div>
-      <ol class="etapas">
-        <li><span>Etapa 1</span><h3>Primeiras práticas</h3><p>Alívio da ansiedade, do estresse e das dores.</p></li>
-        <li><span>Etapa 2</span><h3>Desenvolvimento</h3><p>Mais atenção, disposição, organização mental e tranquilidade.</p></li>
-        <li><span>Etapa 3</span><h3>Mudança de padrão</h3><p>Os gatilhos que antes pesavam deixam de ter poder sobre você.</p></li>
-        <li><span>Etapa 4</span><h3>Reconstrução</h3><p>Você passa a agir e lidar com a vida do jeito que sempre quis.</p></li>
-        <li><span>Etapa 5</span><h3>Novo modo de viver</h3><p>Liberdade interior, presença e leveza, mesmo no meio do caos.</p></li>
-      </ol>
-    </div>
-  </section>
 
   <section class="sobre" id="sobre">
     <div class="wrap">
@@ -592,7 +545,7 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
       var feitas=Math.floor((agora-inicioGuia)/CICLO);
       if(feitas>=TOTAL){ terminar(); }
       else if(f!==fase){ dizer(f==='in'?'Inspire pelo nariz':'Solte o ar devagar', 'Respiração '+(feitas+1)+' de '+TOTAL); }
-    } else if(f!==fase){ dizer(f==='in'?'Inspire':'Solte o ar', 'Acompanhe o nome do Carlo'); }
+    } else if(f!==fase){ dizer(f==='in'?'Inspire':'Solte o ar', 'Respire junto com o Carlo'); }
     fase=f;
     if(visivel) requestAnimationFrame(quadro);
   }
@@ -603,7 +556,7 @@ h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;font-variation-settings:"op
     fase='fim';
   }
   btn.addEventListener('click',function(){
-    if(guiando){ guiando=false; palco.classList.remove('guiando'); btn.textContent='Respirar 1 minuto comigo'; fase=''; return; }
+    if(guiando){ guiando=false; palco.classList.remove('guiando'); btn.textContent='Respirar 1 minuto'; fase=''; return; }
     guiando=true; t0=inicioGuia=performance.now(); fase='';
     palco.classList.add('guiando'); btn.textContent='Parar';
   });
